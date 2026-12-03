@@ -1,5 +1,5 @@
 # ---- backend build ----
-FROM node:22-slim AS backend-build
+FROM node:24.23.0-slim AS backend-build
 
 # Install native dependencies required by canvas and sharp
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -39,7 +39,7 @@ RUN node scripts/build-pathfinder.mjs
 COPY backend/ ./backend/
 
 # ---- frontend build ----
-FROM node:22-alpine AS frontend-build
+FROM node:24.23.0-alpine AS frontend-build
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
@@ -55,7 +55,7 @@ COPY frontend/ ./frontend/
 RUN pnpm --filter frontend build
 
 # ---- final backend image ----
-FROM node:22-slim AS backend
+FROM node:24.23.0-slim AS backend
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libcairo2 \

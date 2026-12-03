@@ -131,7 +131,7 @@ docker build -f Dockerfile.frontend -t knowledgebook-frontend .
 
 **Prerequisites:**
 
-- [Node.js](https://nodejs.org/) 22.0.0 or above
+- [Node.js](https://nodejs.org/) 24 LTS (22.20.0 or above also works)
 - [pnpm](https://pnpm.io/) 9.0.0 or above (`npm install -g pnpm`)
 
 1. Clone the repository:
@@ -167,7 +167,22 @@ pnpm run frontend
 pnpm run backend
 ```
 
-The frontend will be available at `http://localhost:3000` and the backend at `http://localhost:3001`.
+The frontend will be available at `http://localhost:3000` and the backend at `https://localhost:3001` (HTTPS, self-signed) and `http://localhost:4500` (plain HTTP).
+
+#### Trusting the dev certificate
+
+The backend generates a self-signed certificate in `backend/ssl/` on first start. The frontend talks to the backend from your **browser**, not from the Next.js server, so pick one of these:
+
+- Open `https://localhost:3001` once and accept the certificate warning, then use that URL in the app.
+- Or set the backend URL in the app to `http://localhost:4500` (plain HTTP, fine on your own machine).
+
+Never disable TLS verification with `NODE_TLS_REJECT_UNAUTHORIZED=0`. If you ever add server-side code (a route handler, `next/image` optimisation, etc.) that has to call the HTTPS backend, start that Node process with the generated certificate as an extra trusted CA instead:
+
+```bash
+NODE_EXTRA_CA_CERTS="$PWD/backend/ssl/cert.pem" pnpm run frontend
+```
+
+(`NODE_EXTRA_CA_CERTS` is read when Node starts, so it has to be set in the shell, not in `.env.development`.)
 
 ## Adding Custom Nodes to the Project
 

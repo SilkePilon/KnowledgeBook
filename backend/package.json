@@ -2,7 +2,7 @@
   "name": "knowledgebook-backend",
   "version": "1.0.0",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.20.0"
   },
   "dependencies": {
     "@nxg-org/mineflayer-physics-util": "^1.9.2",

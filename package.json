@@ -7,7 +7,7 @@
     "backend"
   ],
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.20.0"
   },
   "scripts": {
     "frontend": "pnpm --filter frontend dev",
